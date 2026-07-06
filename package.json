@@ -1,0 +1,22 @@
+{
+  "name": "swiggyfrontend",
+  "version": "1.0.0",
+  "description": "frontend clone of swiggy",
+  "license": "ISC",
+  "author": "PRanjal Raj Jha",
+  "type": "commonjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.12.0",
+    "@tailwindcss/postcss": "^4.3.1",
+    "lucide-react": "^1.21.0",
+    "parcel": "^2.16.4",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-redux": "^9.3.0",
+    "react-router-dom": "^6.30.1",
+    "tailwindcss": "^4.3.1"
+  }
+}
