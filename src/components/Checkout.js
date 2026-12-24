@@ -1,3 +1,4 @@
+import FoodImage from "./FoodImage";
 import { useSelector } from "react-redux";
 
 export default function Checkout() {
@@ -50,13 +51,10 @@ export default function Checkout() {
 
                                         <div className="flex gap-5">
 
-                                            <img
-                                                className="w-24 h-24 rounded-xl object-cover"
-                                                src={
-                                                    "https://media-assets.swiggy.com/swiggy/image/upload/" +
-                                                    item.imageId
-                                                }
-                                                alt={item.name}
+                                            <FoodImage
+                                                className="w-24 h-24 rounded-xl"
+                                                imageId={item.imageId}
+                                                name={item.name}
                                             />
 
                                             <div>

@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="bg-[#F0F0F5] mt-20">
+    <footer id="footer" className="bg-[#F0F0F5] mt-20">
 
       <div className="container mx-auto px-8 py-14">
 

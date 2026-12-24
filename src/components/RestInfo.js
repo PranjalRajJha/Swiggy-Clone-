@@ -1,5 +1,6 @@
 // This is used in MenuCard map function to show details inside a particular food card.
 
+import FoodImage from "./FoodImage";
 import { useState } from "react";
 import { addItems , incrementItems , decrementItems } from '../../stored/CartSlicer';
 import { useDispatch , useSelector} from "react-redux";
@@ -89,16 +90,13 @@ const Count = cartItem?.quantity || 0;
 {/* Right Section */}
 <div className="w-[30%] flex justify-end">
 
-    {restData?.imageId && (
+    {restData && (
         <div className="relative">
 
-            <img
-                className="w-44 h-40 object-cover rounded-xl border border-gray-300 shadow-md"
-                src={
-                    "https://media-assets.swiggy.com/swiggy/image/upload/" +
-                    restData.imageId
-                }
-                alt={restData.name}
+            <FoodImage
+                className="w-28 h-28 sm:w-44 sm:h-40 rounded-xl border border-gray-300 shadow-md"
+                imageId={restData.imageId}
+                name={restData.name}
             />
 
             {Count === 0 ? (

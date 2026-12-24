@@ -2,7 +2,7 @@
 
 A modern **Swiggy-inspired food ordering application** built with **React**, **Redux Toolkit**, **Tailwind CSS**, and **React Router**.
 
-The application consumes restaurant and menu data from the **Swiggy API**. Since the API enforces **CORS restrictions**, a CORS proxy is used during development. A dedicated backend using **Node.js** and **Express.js** is planned to remove this dependency and enable deployment.
+Restaurants and menus come from a **local data file** shaped like the Swiggy API, so the app needs no CORS proxy or backend and can be deployed as a static site. The data is a snapshot, not live.
 
 ---
 
@@ -16,7 +16,7 @@ The application consumes restaurant and menu data from the **Swiggy API**. Since
 * ⚡ Global state management using Redux Toolkit
 * 📄 Client-side routing with React Router
 * 📱 Responsive UI for multiple screen sizes
-* 🔄 Live restaurant and menu data from the Swiggy API
+* 📦 Local restaurant and menu data, with no API or proxy needed
 * ⏳ Shimmer loading effect for improved user experience
 
 ---
@@ -31,7 +31,7 @@ The application consumes restaurant and menu data from the **Swiggy API**. Since
 | Tailwind CSS      | Styling                 |
 | Parcel            | Bundler                 |
 | JavaScript (ES6+) | Application logic       |
-| Swiggy API        | Restaurant & menu data  |
+| Local data file   | Restaurant & menu data  |
 
 ---
 
@@ -92,13 +92,24 @@ While building this project, I gained hands-on experience with:
 
 ---
 
-## ⚠️ Note
+## 🗂️ Editing the Data
 
-The Swiggy API restricts direct browser requests due to **CORS policies**.
+* `src/Utils/swiggyData.js`: restaurants and dishes. Copy a block to add a restaurant.
+* `npm run refresh-data`: replaces that file with a fresh snapshot from Swiggy. It runs in Node, where CORS does not apply.
+* `src/Utils/foodImages.js`: chooses a picture from the dish name.
+* `src/Utils/api.js`: the only file that knows where data comes from. Change it if you add a backend.
 
-To enable development, the application currently uses a **CORS proxy**.
+---
 
-The next version of this project will include a **Node.js + Express.js backend** that securely fetches data from the Swiggy API and serves it to the frontend, allowing the application to be deployed without relying on a proxy.
+## 🌐 Deployment
+
+Import the repository on **Vercel** or **Netlify**. The build command (`npm run build`), output folder (`dist`) and page-refresh rewrites are already configured in `vercel.json` and `netlify.toml`.
+
+---
+
+## 🎨 Credits
+
+Food pictures in `src/assets/food` are [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT licence, © Microsoft Corporation). This is a learning project and is not affiliated with Swiggy.
 
 ---
 

@@ -1,12 +1,12 @@
-import GroceriesOptions from "./GroceriesOptions"
-export default function GrocerCard({grocerData}){
+import FoodImage from "./FoodImage";
+export default function GrocerCard({grocerData, onSelect}){
 
     return(
         <>
-        <a href={grocerData?.action.link}>
-        <img className="w-40 object-cover" src={"https://media-assets.swiggy.com/swiggy/image/upload/" + grocerData?.imageId}></img>
+        <button className="cursor-pointer text-left" onClick={onSelect}>
+        <FoodImage className="w-40 aspect-[660/747]" imageId={grocerData?.imageId} name={grocerData?.action?.text} />
         <div className="font-semibold">{grocerData?.action?.text}</div>
-        </a>
+        </button>
         </>
     )
 }

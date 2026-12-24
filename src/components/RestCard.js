@@ -1,3 +1,4 @@
+import FoodImage from "./FoodImage";
 import { Link } from "react-router-dom";
 export default function RestCard({ restInfo }) {
 
@@ -5,13 +6,10 @@ export default function RestCard({ restInfo }) {
         <Link to={"/city/delhi/"+ restInfo?.info.id}>
         <div className="w-72 rounded-2xl overflow-hidden cursor-pointer transition duration-300 hover:scale-95 hover:shadow-xl">
 
-            <img
-                className="w-full h-44 object-cover rounded-2xl"
-                src={
-                    "https://media-assets.swiggy.com/swiggy/image/upload/" +
-                    restInfo?.info?.cloudinaryImageId
-                }
-                alt={restInfo?.info?.name}
+            <FoodImage
+                className="w-full h-44 rounded-2xl"
+                imageId={restInfo?.info?.cloudinaryImageId}
+                name={restInfo?.info?.name}
             />
 
             <div className="mt-3 px-2">

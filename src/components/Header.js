@@ -2,9 +2,21 @@
 //div 2 made for swiggy side images searchbtn cityselection and slogantext
 //div 3 are basically img used by swiggy in form of clickable cards
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import CitySearch from "./CitySearch";
+import SignIn from "./SignIn";
+import { RealSitePopup, NotBuiltPopup } from "./ClonePopups";
 
 export default function Header() {
+    // Which popup is open: null, "signin", "corporate", "partner", "instamart" or "dineout"
+    const [popup, setPopup] = useState(null);
+    const closePopup = () => setPopup(null);
+
+    function goToFooter() {
+        document.getElementById("footer")?.scrollIntoView({ behavior: "smooth" });
+    }
+
     return (
         <>
             <header className="bg-[#FF5200] font-serif">
@@ -18,27 +30,27 @@ export default function Header() {
                     />
 
                     <div className="flex flex-wrap justify-center items-center gap-4 lg:gap-8 text-white font-bold">
-                        <a href="https://www.swiggy.com/corporate/" target="_blank">
+                        <button className="cursor-pointer" onClick={() => setPopup("corporate")}>
                             Swiggy Corporate
-                        </a>
+                        </button>
 
-                        <a href="https://partner.swiggy.com/food/login">
+                        <button className="cursor-pointer" onClick={() => setPopup("partner")}>
                             Partner With Us
-                        </a>
+                        </button>
 
-                        <a
-                            className="border-white border-2 rounded-xl py-3 px-5 hover:bg-white hover:text-[#FF5200] transition"
-                            href=""
+                        <button
+                            className="cursor-pointer border-white border-2 rounded-xl py-3 px-5 hover:bg-white hover:text-[#FF5200] transition"
+                            onClick={goToFooter}
                         >
                             Get The App
-                        </a>
+                        </button>
 
-                        <a
-                            className="bg-black text-white rounded-xl py-3 px-5 hover:bg-neutral-800 transition"
-                            href=""
+                        <button
+                            className="cursor-pointer bg-black text-white rounded-xl py-3 px-5 hover:bg-neutral-800 transition"
+                            onClick={() => setPopup("signin")}
                         >
                             Sign in
-                        </a>
+                        </button>
                     </div>
                 </div>
 
@@ -64,15 +76,14 @@ export default function Header() {
                     </div>
 
                     <div className="max-w-[90%] lg:max-w-[70%] mx-auto flex flex-col lg:flex-row gap-5 justify-center mt-14 lg:mt-16">
-                        <input
-                            className="w-full lg:w-[40%] bg-white text-lg lg:text-xl p-5 rounded-2xl shadow-md"
-                            placeholder="Delhi India"
-                        />
+                        <CitySearch />
                         
-                        <input
-                            className="w-full lg:w-[55%] bg-white text-lg lg:text-xl p-5 rounded-2xl shadow-md"
-                            placeholder="Search for Food, Restaurants and More"
-                        />
+                        <Link
+                            to="/Restaurants"
+                            className="w-full lg:w-[55%] bg-white text-gray-500 text-lg lg:text-xl p-5 rounded-2xl shadow-md"
+                        >
+                            Search for Food, Restaurants and More
+                        </Link>
                     </div>
                 </div>
 
@@ -80,27 +91,37 @@ export default function Header() {
                 <div className="container mx-auto flex flex-wrap justify-center gap-6  pt-4 pb-8">
                     <Link to="/Restaurants">
                         <img
-                            className="w-75 md:w-[340px] hover:scale-105 transition duration-300"
+                            className="w-75 md:w-[340px] aspect-[1015/935] hover:scale-105 transition duration-300"
                             src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/MERCHANDISING_BANNERS/IMAGES/MERCH/2024/7/23/ec86a309-9b06-48e2-9adc-35753f06bc0a_Food3BU.png"
                         />
                     </Link>
 
-                    <a href="https://www.swiggy.com/instamart?entryId=1234&entryName=mainTileEntry4&v=1">
+                    <button className="cursor-pointer" aria-label="Instamart" onClick={() => setPopup("instamart")}>
                         <img
-                            className="w-75 md:w-[340px] hover:scale-105 transition duration-300"
+                            className="w-75 md:w-[340px] aspect-[1015/935] hover:scale-105 transition duration-300"
                             src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/MERCHANDISING_BANNERS/IMAGES/MERCH/2024/7/23/b5c57bbf-df54-4dad-95d1-62e3a7a8424d_IM3BU.png"
                         />
-                    </a>
+                    </button>
 
-                    <a href="https://www.swiggy.com/dineout">
+                    <button className="cursor-pointer" aria-label="Dineout" onClick={() => setPopup("dineout")}>
                         <img
-                            className="w-75 md:w-[340px] hover:scale-105 transition duration-300"
+                            className="w-75 md:w-[340px] aspect-[1015/935] hover:scale-105 transition duration-300"
                             src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/MERCHANDISING_BANNERS/IMAGES/MERCH/2024/7/23/b6d9b7ab-91c7-4f72-9bf2-fcd4ceec3537_DO3BU.png"
                         />
-                    </a>
+                    </button>
                 </div>
 
             </header>
+
+            {popup === "signin" && <SignIn onClose={closePopup} />}
+            {popup === "corporate" && (
+                <RealSitePopup name="Swiggy Corporate" link="https://www.swiggy.com/corporate/" onClose={closePopup} />
+            )}
+            {popup === "partner" && (
+                <RealSitePopup name="Swiggy Partner" link="https://partner.swiggy.com/food/login" onClose={closePopup} />
+            )}
+            {popup === "instamart" && <NotBuiltPopup name="Instamart" onClose={closePopup} />}
+            {popup === "dineout" && <NotBuiltPopup name="Dineout" onClose={closePopup} />}
         </>
     );
 }

@@ -3,6 +3,7 @@
 import { useParams } from "react-router-dom";
 import { useEffect , useState } from "react";
 import MenuCard from "./MenuCard";
+import { getMenu } from "../Utils/api";
 import { Link } from "react-router-dom";
 
 export default function RestaurantMenu(){
@@ -12,30 +13,11 @@ export default function RestaurantMenu(){
         let [RestData,setRestData]= useState(null);
         useEffect(() => {
         async function fetchData() {
-            const swiggyAPI = `https://www.swiggy.com/mapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=28.7040592&lng=77.10249019999999&restaurantId=${id}`;
-            const proxyServer = "https://cors-anywhere.herokuapp.com/";
-           const response = await fetch(proxyServer+swiggyAPI);
-           const data = await response.json();
-           console.log(data);
-           const groupedCard = data?.data?.cards?.find(
-                (card) => card?.groupedCard
-            );
-
-            const tempData =
-                groupedCard?.groupedCard?.cardGroupMap?.REGULAR?.cards || [];
-
-            const filterData = tempData.filter(
-                (item) => item?.card?.card?.title
-            );
-
-            setRestData(filterData);
-           
+            setRestData(await getMenu(id));
         }
    
         fetchData();
        },[id])
-
-       console.log(RestData?.[0]);
 
     return(<>
 

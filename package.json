@@ -6,7 +6,9 @@
   "author": "PRanjal Raj Jha",
   "type": "commonjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "parcel src/index.html",
+    "build": "parcel build src/index.html --dist-dir dist",
+    "refresh-data": "node scripts/refresh-data.js"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.12.0",
