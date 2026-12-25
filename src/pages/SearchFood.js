@@ -1,6 +1,7 @@
+// Page: /city/delhi/:id/search  (search dishes in one restaurant)
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import RestInfo from "./RestInfo";
+import DishItem from "../components/restaurant/DishItem";
 import { getMenu } from "../Utils/api";
 
 export default function SearchFood() {
@@ -76,7 +77,7 @@ return (
                 ) : (
 
                   filteredFood.map((item, index) => (
-                <RestInfo key={`${item.id}-${index}`} restData={item} />))
+                <DishItem key={`${item.id}-${index}`} restData={item} />))
                 )
             }
 

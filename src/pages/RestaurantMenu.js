@@ -1,8 +1,8 @@
-//used to view restaurant card when a particular resturant is clicked. for ex if i click pizza hut then it will show the menu of pizza hut.
+// Page: /city/:city/:id  (menu of one restaurant, e.g. Pizza Hut)
 
 import { useParams } from "react-router-dom";
 import { useEffect , useState } from "react";
-import MenuCard from "./MenuCard";
+import MenuCard from "../components/restaurant/MenuCard";
 import { getMenu } from "../Utils/api";
 import { Link } from "react-router-dom";
 

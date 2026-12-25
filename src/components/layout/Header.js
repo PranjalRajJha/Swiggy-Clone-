@@ -4,9 +4,9 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import CitySearch from "./CitySearch";
-import SignIn from "./SignIn";
-import { RealSitePopup, NotBuiltPopup } from "./ClonePopups";
+import CitySearch from "../home/CitySearch";
+import SignIn from "../popups/SignIn";
+import { RealSitePopup, NotBuiltPopup } from "../popups/ClonePopups";
 
 export default function Header() {
     // Which popup is open: null, "signin", "corporate", "partner", "instamart" or "dineout"

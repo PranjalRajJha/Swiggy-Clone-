@@ -1,7 +1,8 @@
+// Top bar with the cart count, shown on the restaurant pages.
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
-export default function RestHeader(){
+export default function RestaurantHeader(){
 
         const items = useSelector(state => state.cartSlice.items);
 

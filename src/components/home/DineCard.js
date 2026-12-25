@@ -1,4 +1,4 @@
-import FoodImage from "./FoodImage";
+import FoodImage from "../common/FoodImage";
 export default function DineCard({ restData, onSelect }) {
     return (
         <div className="w-80 flex-none">
