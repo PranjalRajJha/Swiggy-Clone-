@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { NotBuiltPopup } from "./ClonePopups";
-import { GrocerGridCard } from "../Utils/Grocery";
+import { NotBuiltPopup } from "../popups/ClonePopups";
+import { GrocerGridCard } from "../../Utils/Grocery";
 import GrocerCard from "./GrocerCard";
 export default function GroceriesOptions(){
     const [showPopup, setShowPopup] = useState(false);

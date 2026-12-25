@@ -1,9 +1,10 @@
+// Page: /Restaurants  (all restaurant cards)
 import { useEffect, useState } from "react";
-import RestCard from "./RestCard";
-import Shimmer from "./Shimmer";
+import RestaurantCard from "../components/restaurant/RestaurantCard";
+import Shimmer from "../components/common/Shimmer";
 import { getRestaurants } from "../Utils/api";
 
-export default function Restaurants() {
+export default function RestaurantList() {
     const [restData, setRestData] = useState([]);
 
     useEffect(() => {
@@ -25,7 +26,7 @@ export default function Restaurants() {
 
     return(<div className="flex  container mx-auto flex-wrap gap-5 mt-20 w-[80%] rounded-xl">
         {
-            restData.map((restInfo)=><RestCard key={restInfo.info.id} restInfo={restInfo}></RestCard>)
+            restData.map((restInfo)=><RestaurantCard key={restInfo.info.id} restInfo={restInfo}></RestaurantCard>)
         }
     </div>);
 }

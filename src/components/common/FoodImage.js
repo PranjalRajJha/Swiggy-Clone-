@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { resolveImage, pictureFor } from "../Utils/foodImages";
+import { resolveImage, pictureFor } from "../../Utils/foodImages";
 
 // Shows a dish/restaurant image. If a remote image fails to load, it switches to
 // a matching bundled picture instead of showing a broken image icon.

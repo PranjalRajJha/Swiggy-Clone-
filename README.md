@@ -39,13 +39,26 @@ Restaurants and menus come from a **local data file** shaped like the Swiggy API
 
 ```text
 src/
+├── script.js              # Starting point: all page routes
+├── index.html
+├── index.css
+├── pages/                 # One file per page
+│   ├── Home.js            # /
+│   ├── RestaurantList.js  # /Restaurants
+│   ├── RestaurantMenu.js  # /city/:city/:id
+│   ├── SearchFood.js      # /city/delhi/:id/search
+│   └── Checkout.js        # /Checkout
 ├── components/
-├── utils/
-├── stored/
-├── storedSlices/
-├── assets/
-├── App.js
-└── index.js
+│   ├── layout/            # Header, Footer, RestaurantHeader, RestaurantLayout
+│   ├── home/              # Home page sections: food, groceries, dineout, city search
+│   ├── restaurant/        # RestaurantCard, MenuCard, DishItem
+│   ├── popups/            # Modal (base), SignIn, ClonePopups
+│   └── common/            # Shared: FoodImage, Shimmer
+├── store/                 # Redux store and cart slice
+├── Utils/                 # Data files, api.js and foodImages.js
+└── assets/food/           # Built-in backup pictures
+scripts/
+└── refresh-data.js        # Fetches a fresh snapshot from Swiggy
 ```
 
 ---
@@ -89,6 +102,20 @@ While building this project, I gained hands-on experience with:
 * Responsive UI development using Tailwind CSS
 * Performance optimization through component organization
 * Working around browser CORS restrictions during development
+
+### Where do I change...?
+
+| I want to change | Open |
+| --- | --- |
+| A page address (route) | `src/script.js` |
+| Home page top section and its buttons | `src/components/layout/Header.js` |
+| Popup text | `src/components/popups/ClonePopups.js` |
+| Sign in box | `src/components/popups/SignIn.js` |
+| Cities in the location box | `src/components/home/CitySearch.js` |
+| How a restaurant card looks | `src/components/restaurant/RestaurantCard.js` |
+| How a dish looks in the menu | `src/components/restaurant/DishItem.js` |
+| Cart logic | `src/store/cartSlice.js` |
+| Restaurants and dishes | `src/Utils/swiggyData.js` |
 
 ---
 

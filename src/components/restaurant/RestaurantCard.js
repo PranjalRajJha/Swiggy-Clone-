@@ -1,6 +1,7 @@
-import FoodImage from "./FoodImage";
+// One restaurant card on the /Restaurants page.
+import FoodImage from "../common/FoodImage";
 import { Link } from "react-router-dom";
-export default function RestCard({ restInfo }) {
+export default function RestaurantCard({ restInfo }) {
 
     return (
         <Link to={"/city/delhi/"+ restInfo?.info.id}>

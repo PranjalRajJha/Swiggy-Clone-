@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { NotBuiltPopup } from "./ClonePopups";
-import { dineoutRestaurants } from "../Utils/DineData";
+import { NotBuiltPopup } from "../popups/ClonePopups";
+import { dineoutRestaurants } from "../../Utils/DineData";
 import DineCard from "./DineCard";
 export default function DineOptions(){
     const [showPopup, setShowPopup] = useState(false);

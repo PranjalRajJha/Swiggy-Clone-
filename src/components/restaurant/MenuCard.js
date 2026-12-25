@@ -1,5 +1,5 @@
-// Menu Card layout for Restaurant.js here.
-import RestInfo from "./RestInfo";
+// One section of a menu (e.g. "Recommended") with its list of dishes. Used in RestaurantMenu.js.
+import DishItem from "./DishItem";
 import { useState } from "react";
 
 export default function MenuCard({ menuItems , foodSelected}) {
@@ -11,7 +11,7 @@ export default function MenuCard({ menuItems , foodSelected}) {
             <>
             <div className="space-y-6">
                             {menuItems?.itemCards?.filter((food)=> "isVeg" in food?.card?.info).map((item) => (
-                                <RestInfo
+                                <DishItem
                                     key={item?.card?.info?.id}
                                     restData={item?.card?.info}
                                 />
@@ -25,7 +25,7 @@ export default function MenuCard({ menuItems , foodSelected}) {
             <>
             <div className="space-y-6">
                             {menuItems?.itemCards?.filter((food)=> !("isVeg" in food?.card?.info)).map((item) => (
-                                <RestInfo
+                                <DishItem
                                     key={item?.card?.info?.id}
                                     restData={item?.card?.info}
                                 />
@@ -64,7 +64,7 @@ export default function MenuCard({ menuItems , foodSelected}) {
                         <div className="space-y-5">
                             {menuItems.categories.map(category =>
                                 category.itemCards?.map(item => (
-                                    <RestInfo
+                                    <DishItem
                                         key={item.card.info.id}
                                         restData={item.card.info}
                                     />
@@ -76,7 +76,7 @@ export default function MenuCard({ menuItems , foodSelected}) {
 
                         <div className="space-y-6">
                             {menuItems?.itemCards?.map((item) => (
-                                <RestInfo
+                                <DishItem
                                     key={item?.card?.info?.id}
                                     restData={item?.card?.info}
                                     foodSelected={foodSelected}

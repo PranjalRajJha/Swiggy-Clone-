@@ -1,4 +1,5 @@
-import FoodImage from "./FoodImage";
+// Page: /Checkout  (cart items and total)
+import FoodImage from "../components/common/FoodImage";
 import { useSelector } from "react-redux";
 
 export default function Checkout() {

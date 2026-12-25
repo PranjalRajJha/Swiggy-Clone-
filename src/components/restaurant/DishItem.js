@@ -1,11 +1,11 @@
-// This is used in MenuCard map function to show details inside a particular food card.
+// One dish row: name, price, rating, photo and ADD button. Used in MenuCard.js and SearchFood.js.
 
-import FoodImage from "./FoodImage";
+import FoodImage from "../common/FoodImage";
 import { useState } from "react";
-import { addItems , incrementItems , decrementItems } from '../../stored/CartSlicer';
+import { addItems , incrementItems , decrementItems } from '../../store/cartSlice';
 import { useDispatch , useSelector} from "react-redux";
 
-export default function RestInfo({ restData }) {
+export default function DishItem({ restData }) {
     const price =
     restData?.defaultPrice ??
     restData?.price ??

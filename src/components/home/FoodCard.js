@@ -1,4 +1,4 @@
-import FoodImage from "./FoodImage";
+import FoodImage from "../common/FoodImage";
 import { Link } from "react-router-dom";
 export default function FoodCard({foodData}){
 

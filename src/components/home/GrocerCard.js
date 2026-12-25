@@ -1,4 +1,4 @@
-import FoodImage from "./FoodImage";
+import FoodImage from "../common/FoodImage";
 export default function GrocerCard({grocerData, onSelect}){
 
     return(
