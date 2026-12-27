@@ -160,7 +160,8 @@ export const featuredProject = {
     'CodeDojo puts all of that on one page. You write C++, Java or JavaScript in the browser, run it against real test cases, and ask an assistant that already knows which problem you are on.',
   github: 'https://github.com/PranjalRajJha/CodeDojo-fullstack-project',
   live: 'https://codedojo-liart.vercel.app/',
-  liveNote: 'The backend is on a free plan, so the first load can take up to a minute.',
+  liveNote:
+    'You need a free account to try it. The backend is on a free plan, so the first load can take up to a minute.',
   stack: [
     'React',
     'Node.js',
@@ -229,6 +230,10 @@ export const featuredProject = {
     { step: 'MongoDB', text: 'stores the attempt with its verdict, runtime and memory.' },
   ],
 }
+
+// Shown under the project cards. Leave it empty ('') to hide it.
+export const demoNote =
+  'These three demos run on Streamlit, which puts apps to sleep when nobody is using them. If you see a wake-up button, press it and give the app a minute.'
 
 // To add a project, copy one of these objects and change the values.
 //   size: 'wide'  -> full-width card, for the strongest project after CodeDojo

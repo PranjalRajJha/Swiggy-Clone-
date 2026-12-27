@@ -1,4 +1,4 @@
-import { featuredProject, projects } from '../data/portfolio.js'
+import { demoNote, featuredProject, projects } from '../data/portfolio.js'
 import FeaturedProject from './FeaturedProject.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import ProjectRow from './ProjectRow.jsx'
@@ -21,6 +21,7 @@ export default function Projects() {
           <ProjectCard key={project.name} project={project} />
         ))}
       </div>
+      {demoNote && <p className="mt-4 text-xs leading-relaxed text-faint">{demoNote}</p>}
 
       <ul className="mt-12 divide-y divide-line border-y border-line">
         {smallProjects.map((project) => (
