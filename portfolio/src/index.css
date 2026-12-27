@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+/* Change a colour here and it updates across the whole site. */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --color-page: #111212;
+  --color-surface: #181919;
+  --color-raised: #212322;
+  --color-line: #2b2d2c;
+  --color-line-strong: #434644;
+
+  --color-ink: #ededea;
+  --color-muted: #a8aaa6;
+  --color-faint: #8a8d88;
+
+  /* Chessboard green: the only accent on the site */
+  --color-accent: #a9c393;
+  --color-board-light: #a3b191;
+  --color-board-dark: #56694a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem; /* height of the sticky navbar */
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-page);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md border border-line-strong px-4 py-2.5 text-sm font-medium transition-colors hover:border-faint hover:bg-raised;
+  }
+
+  .btn-primary {
+    @apply border-ink bg-ink text-page hover:border-white hover:bg-white;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+  }
+
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+}
