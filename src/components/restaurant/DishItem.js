@@ -4,6 +4,7 @@ import FoodImage from "../common/FoodImage";
 import { useState } from "react";
 import { addItems , incrementItems , decrementItems } from '../../store/cartSlice';
 import { useDispatch , useSelector} from "react-redux";
+import { formatPrice } from "../../Utils/formatPrice";
 
 export default function DishItem({ restData }) {
     const price =
@@ -42,7 +43,7 @@ const Count = cartItem?.quantity || 0;
                 </h3>
 
                 <p className="font-semibold">
-                    {price ? `₹${price / 100}` : "Price unavailable"}
+                    {price ? formatPrice(price) : "Price unavailable"}
                 </p>
 
                 {

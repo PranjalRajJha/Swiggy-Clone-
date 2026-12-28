@@ -2,38 +2,10 @@
 import DishItem from "./DishItem";
 import { useState } from "react";
 
-export default function MenuCard({ menuItems , foodSelected}) {
+export default function MenuCard({ menuItems }) {
 
     const [isOpen, setIsOpen] = useState(true);
 
-    if (foodSelected === "veg"){
-        return(
-            <>
-            <div className="space-y-6">
-                            {menuItems?.itemCards?.filter((food)=> "isVeg" in food?.card?.info).map((item) => (
-                                <DishItem
-                                    key={item?.card?.info?.id}
-                                    restData={item?.card?.info}
-                                />
-                            ))}
-                        </div>
-            </>
-        )
-    }
-    if (foodSelected === "nonveg"){
-        return(
-            <>
-            <div className="space-y-6">
-                            {menuItems?.itemCards?.filter((food)=> !("isVeg" in food?.card?.info)).map((item) => (
-                                <DishItem
-                                    key={item?.card?.info?.id}
-                                    restData={item?.card?.info}
-                                />
-                            ))}
-                        </div>
-            </>
-        )
-    }
     console.log(menuItems?.itemCards?.[0]?.card?.info);
 
     return (
@@ -79,7 +51,6 @@ export default function MenuCard({ menuItems , foodSelected}) {
                                 <DishItem
                                     key={item?.card?.info?.id}
                                     restData={item?.card?.info}
-                                    foodSelected={foodSelected}
                                 />
                             ))}
                         </div>
