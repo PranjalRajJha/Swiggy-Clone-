@@ -1,14 +1,16 @@
 // Page: /Checkout  (cart items and total)
 import FoodImage from "../components/common/FoodImage";
 import { useSelector } from "react-redux";
+import { formatPrice } from "../Utils/formatPrice";
 
 export default function Checkout() {
 
     const items = useSelector(state => state.cartSlice.items);
 
+    // Added up in paise, and turned into rupees only when shown.
     const total = items.reduce(
         (sum, item) =>
-            sum + ((item.defaultPrice || item.price || item.finalPrice) / 100) * item.quantity,
+            sum + (item.defaultPrice || item.price || item.finalPrice) * item.quantity,
         0
     );
 
@@ -39,9 +41,9 @@ export default function Checkout() {
                             {items.map(item => {
 
                                 const price =
-                                    (item.defaultPrice ||
-                                        item.price ||
-                                        item.finalPrice) / 100;
+                                    item.defaultPrice ||
+                                    item.price ||
+                                    item.finalPrice;
 
                                 return (
 
@@ -75,7 +77,7 @@ export default function Checkout() {
                                         <div className="text-right">
 
                                             <p className="font-bold text-xl">
-                                                ₹{price * item.quantity}
+                                                {formatPrice(price * item.quantity)}
                                             </p>
 
                                         </div>
@@ -97,7 +99,7 @@ export default function Checkout() {
                                 </p>
 
                                 <p className="text-4xl font-bold text-green-600">
-                                    ₹{total}
+                                    {formatPrice(total)}
                                 </p>
 
                             </div>

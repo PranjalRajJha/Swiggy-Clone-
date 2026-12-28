@@ -44,12 +44,14 @@ export async function getMenu(restaurantId) {
     const restaurant = restaurants.find((item) => item.id === restaurantId);
     if (!restaurant) return [];
 
-    return Object.entries(restaurant.menu).map(([title, dishes], section) => ({
+    return Object.entries(restaurant.menu).map(([title, dishes]) => ({
         card: {
             card: {
                 title,
-                itemCards: dishes.map((dish, index) =>
-                    toDishCard(dish, `${restaurantId}-${section}-${index}`)
+                // A dish can be listed in two sections. Using its name and price as the
+                // id makes both copies count as one item in the cart.
+                itemCards: dishes.map((dish) =>
+                    toDishCard(dish, `${restaurantId}-${dish[0]}-${dish[1]}`)
                 ),
             },
         },
